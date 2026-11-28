@@ -71,7 +71,7 @@ class SpireWorld(World):
             raise OptionError("At least one character must be configured")
         names = set()
         for config in self.characters:
-            self.logger.info("StS: Got character configuration" + str(config))
+            #self.logger.info("StS: Got character configuration" + str(config))
             names.add(config.official_name)
         if len(names) != len(self.characters):
             raise OptionError(f"Found duplicate characters: {[x.official_name for x in self.characters]}")
@@ -132,7 +132,7 @@ class SpireWorld(World):
             else:
                 selected_chars = self.random.sample(selected_chars, k=num_rand_chars)
 
-        self.logger.info("Generating with characters %s", selected_chars)
+        #self.logger.info("Generating with characters %s", selected_chars)
         ascension_down = self.options.ascension_down.value
         if self.options.include_floor_checks.value == 0:
             ascension_down = 0
@@ -190,7 +190,7 @@ class SpireWorld(World):
         else:
             selected_chars = char_options
 
-        self.logger.info("Generating with characters %s", selected_chars)
+        #self.logger.info("Generating with characters %s", selected_chars)
         for option_name in selected_chars:
             options = self.options.advanced_characters[option_name]
             mod_num = 0
